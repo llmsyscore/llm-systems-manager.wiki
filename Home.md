@@ -1,3 +1,7 @@
+New here? Start with the [Quick start](Quick-start) or the [FAQ](FAQ). What changed in each version: [Releases](Releases).
+
+## Troubleshooting
+
 Find your problem below. Each entry says what you see, why it happens and how to fix it. If nothing here matches, see [Reporting a problem](Reporting-a-problem).
 
 ## First checks

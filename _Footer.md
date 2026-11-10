@@ -1,1 +1,1 @@
-This wiki is a copy of the [troubleshooting guide](https://github.com/llmsyscore/llm-systems-manager/blob/main/docs/TROUBLESHOOTING.md) in the repository.
+The troubleshooting pages are a copy of [docs/TROUBLESHOOTING.md](https://github.com/llmsyscore/llm-systems-manager/blob/main/docs/TROUBLESHOOTING.md). The full documentation is in [docs/](https://github.com/llmsyscore/llm-systems-manager/blob/main/docs).

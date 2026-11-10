@@ -1,6 +1,12 @@
+**Getting started**
+
+- [Quick start](Quick-start)
+- [FAQ](FAQ)
+- [Releases](Releases)
+
 **Troubleshooting**
 
-- [Home](Home)
+- [First checks](Home#first-checks)
 - [Install and update](Install-and-update)
 - [Signing in and the dashboard](Signing-in-and-the-dashboard)
 - [Agents](Agents)
