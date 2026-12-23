@@ -14,6 +14,15 @@ On Homebrew, run `llm-systems-admin-password reset`. Add `--user <name>` for a d
 **System Health warns "SSE stream pool full", and live panels show "Stream error".**
 Too many live streams are open at once, for example many dashboard tabs. Close the tabs you do not need. The warning clears up to 10 minutes after the load drops. If it keeps coming back, raise `[manager].http_threads` (default 64) or lower `[manager].stream_reserve_threads` (default 24) in the manager config and restart the manager. See [Key settings](https://github.com/llmsyscore/llm-systems-manager/blob/main/docs/DEPLOYMENT.md#key-settings).
 
+**Saving in the dashboard fails with `cross-origin request refused`.**
+The dashboard is open through a reverse proxy that does not pass on the address in your browser. In nginx, add `proxy_set_header Host $http_host;` to each `location` block; in Apache, add `ProxyPreserveHost On`. This check applies in every login mode. See the [nginx example](https://github.com/llmsyscore/llm-systems-manager/blob/main/docs/DEPLOYMENT.md#protecting-the-manager-from-request-floods).
+
+**Saved model names, profiles or accounts are gone, or there is a file with `.corrupt-` and a date in its name.**
+The manager could not read the saved file, so it started an empty one and kept the damaged file next to it in the `data` folder. The manager log names the file. If there is no `.corrupt-` file yet, nothing has been saved since the damage: the log says which file is unreadable, and it is still under its original name. Stop the manager, repair the damaged file or restore a backup, put it back under its original name, and start the manager. Delete the `.corrupt-` file when you no longer need it.
+
+**An agent on the manager's own machine waits for approval.**
+It reaches the manager through a proxy. Approve it in Admin › Agents, or point it straight at the manager's own port.
+
 **Alarm engine settings in Admin → Settings are locked on a split install.**
 The manager and the alarm engine need the same `[alarm_engine].management_token`, different from the `ingest_token`. Set it on both hosts and restart both. System Health shows `no token` or `token mismatch` until it matches.
 
